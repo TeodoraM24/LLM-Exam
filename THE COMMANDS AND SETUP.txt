@@ -1,0 +1,22 @@
+existing docker:
+pull these two models:
+docker exec ollama ollama pull llama3.2:3b
+docker exec ollama ollama pull nomic-embed-text
+
+2.
+cd to ur project file
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+3. run unit test
+python -m unittest test_agent -v
+
+4. test study assistant
+python build_index.py              # should print "Indexed N chunks"
+streamlit run app.py               # opens http://localhost:8501
+
+5. open new terminal, add regression and then run:
+python experiment_llm.py --build   # index the training rows
+python experiment_llm.py           # predictions with RAG, prints MAE
+python experiment_llm.py --no-rag  # baseline without retrieval

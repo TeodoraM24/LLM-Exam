@@ -1,0 +1,24 @@
+# Python virtual environment (recreate with: pip install -r requirements.txt)
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Generated vector indexes (rebuild with: python build_index.py
+# and python experiment_llm.py --build). Delete this line to commit them.
+index/
+
+# Local secrets and Streamlit settings
+.env
+.streamlit/secrets.toml
+
+# Editors and OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

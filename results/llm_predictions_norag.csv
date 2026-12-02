@@ -1,0 +1,9 @@
+test_id,inputs,actual,llm_prediction,abs_error,raw_reply,retrieved
+T1,"cylinders: 8, displacement: 302 cu in, horsepower: 137 hp, weight: 4042 lb, model year: 73",14.0,24.5,10.5,24.5,[]
+T2,"cylinders: 6, displacement: 258 cu in, horsepower: 110 hp, weight: 3632 lb, model year: 74",16.0,24.5,8.5,24.5,[]
+T3,"cylinders: 6, displacement: 232 cu in, horsepower: 100 hp, weight: 2634 lb, model year: 71",19.0,24.5,5.5,24.5,[]
+T4,"cylinders: 6, displacement: 250 cu in, horsepower: 105 hp, weight: 3353 lb, model year: 76",22.0,24.5,2.5,24.5,[]
+T5,"cylinders: 4, displacement: 98 cu in, horsepower: 60 hp, weight: 2164 lb, model year: 76",24.5,24.8,0.3000000000000007,24.8,[]
+T6,"cylinders: 4, displacement: 151 cu in, horsepower: 90 hp, weight: 2678 lb, model year: 80",28.0,24.5,3.5,24.5,[]
+T7,"cylinders: 4, displacement: 97 cu in, horsepower: 67 hp, weight: 2065 lb, model year: 81",32.3,24.5,7.799999999999997,24.5,[]
+T8,"cylinders: 4, displacement: 98 cu in, horsepower: 65 hp, weight: 2045 lb, model year: 81",34.4,24.8,9.599999999999998,24.8,[]
