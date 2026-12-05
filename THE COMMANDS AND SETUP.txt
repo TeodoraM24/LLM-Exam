@@ -1,4 +1,5 @@
-existing docker:
+1. start docker (from the project folder, Docker Desktop running):
+docker compose up -d
 pull these two models:
 docker exec ollama ollama pull llama3.2:3b
 docker exec ollama ollama pull nomic-embed-text

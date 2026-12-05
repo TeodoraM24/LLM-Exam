@@ -1,0 +1,27 @@
+# Local LLM for the study assistant and the regression experiment.
+# Only Ollama is needed: the app does its own RAG (rag.py) and has its own UI (Streamlit).
+#
+#   docker compose up -d
+#   docker exec ollama ollama pull llama3.2:3b
+#   docker exec ollama ollama pull nomic-embed-text
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "127.0.0.1:11434:11434"   # matches OLLAMA_URL in config.py
+    volumes:
+      - ollama_data:/root/.ollama  # keeps pulled models between restarts
+    restart: unless-stopped
+    # Uncomment below if you have an NVIDIA GPU
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+volumes:
+  ollama_data:

@@ -15,17 +15,15 @@ ollama pull llama3.2:3b            # generation model
 ollama pull nomic-embed-text       # embedding model
 ```
 
-**Option B: Ollama in Docker**
+**Option B: Ollama in Docker (recommended)**
+The project includes a `docker-compose.yml` that starts only Ollama on port 11434. Docker Desktop must be running.
 ```bash
-# first time only: create the container with the port open
-docker run -d --name ollama -p 11434:11434 -v ollama:/root/.ollama ollama/ollama
-
-# afterwards: start the existing container (Docker Desktop must be running)
-docker start ollama
+docker compose up -d                 # pulls the ollama/ollama image the first time and starts it
 
 docker exec ollama ollama pull llama3.2:3b
 docker exec ollama ollama pull nomic-embed-text
 ```
+Stop it with `docker compose down`. The pulled models are kept in the `ollama_data` volume, so you only pull them once. If you already have a container named `ollama` from an older setup, remove it first with `docker rm -f ollama`.
 
 Check that it works: `curl http://localhost:11434` should reply `Ollama is running`, and `ollama list` (or `docker exec ollama ollama list`) should show both models.
 
